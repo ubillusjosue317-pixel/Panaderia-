@@ -1664,3 +1664,236 @@ h1, h2, h3 {
 .lista-cuenta a:hover {
     color: var(--vino);
 }
+
+/* ===== dashboard de ventas (admin) ===== */
+.dash {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dash-tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-tarjeta);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dash-ancha {
+    grid-column: span 2;
+}
+
+.dash-titulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cafe-titulo);
+}
+
+.dash-sub {
+    font-size: 11px;
+    color: #9a8f8c;
+    margin-bottom: 10px;
+}
+
+.dash-kpi {
+    align-items: center;
+    text-align: center;
+}
+
+.dash-numero {
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--cafe-etiqueta);
+    font-weight: 800;
+}
+
+.dash-vacio {
+    font-size: 13px;
+    color: #9a8f8c;
+}
+
+/* anillo */
+.dash-anillo-caja {
+    align-items: center;
+    text-align: center;
+}
+
+.dash-anillo {
+    --pct: 0;
+    width: 130px;
+    height: 130px;
+    margin: 10px 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--vino) calc(var(--pct) * 1%), #efe6df 0);
+    display: grid;
+    place-items: center;
+}
+
+.dash-anillo-centro {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-anillo-centro strong {
+    font-size: 22px;
+    color: var(--cafe-etiqueta);
+}
+
+.dash-anillo-centro span {
+    font-size: 10px;
+    color: #9a8f8c;
+}
+
+.dash-leyenda {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.punto {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.punto-web {
+    background: var(--vino);
+}
+
+.punto-excel {
+    background: #efc9a0;
+}
+
+/* barras horizontales */
+.dash-barra-fila {
+    margin-bottom: 12px;
+}
+
+.dash-barra-texto {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.dash-barra {
+    height: 8px;
+    border-radius: 6px;
+    background: #f1ece8;
+    overflow: hidden;
+}
+
+.dash-barra span {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #efc9a0, var(--vino));
+}
+
+/* columnas por mes */
+.dash-columnas {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    min-height: 150px;
+}
+
+.dash-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 150px;
+}
+
+.dash-col-barra {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--borde);
+}
+
+.dash-col-barra span {
+    display: block;
+    width: 100%;
+    min-height: 2px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--vino), #efc9a0);
+}
+
+.dash-col small {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #9a8f8c;
+    text-transform: capitalize;
+}
+
+/* area con cifra grande */
+.dash-area {
+    width: 100%;
+    height: 130px;
+}
+
+.dash-area polygon {
+    fill: #efc9a0;
+    stroke: var(--vino);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.dash-numero-area {
+    font-size: 24px;
+    margin-top: 6px;
+    text-align: center;
+}
+
+/* ranking */
+.dash-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+}
+
+.dash-lista li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.dash-lista li i {
+    flex: 1;
+    border-bottom: 1px solid var(--borde);
+}
+
+.dash-lista li.resaltado span {
+    color: var(--vino-etiqueta);
+}
+
+@media (max-width: 900px) {
+    .dash {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-ancha {
+        grid-column: auto;
+    }
+}

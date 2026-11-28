@@ -10,7 +10,7 @@
     <main class="contenido">
         <div class="mb-4">
             <h1 class="h3 mb-0">Ventas</h1>
-            <p class="text-muted mb-0 small">Carga las ventas desde un Excel. Se guardan aparte de los pedidos de la web.</p>
+            <p class="text-muted mb-0 small">Resumen de las ventas de la web y las cargadas desde Excel. Los pedidos cancelados no cuentan.</p>
         </div>
 
         <div th:replace="~{fragments/layout :: alertas}"></div>
@@ -22,6 +22,87 @@
                 <li th:each="e : ${errores}" th:text="${e}">Fila 2: ...</li>
             </ul>
         </div>
+
+        <!-- ===== Dashboard: ventas de la web + ventas cargadas por Excel (sin pedidos cancelados) ===== -->
+        <section class="dash" aria-label="Resumen de ventas">
+            <div class="dash-tarjeta dash-kpi">
+                <span class="dash-titulo">Total vendido</span>
+                <span class="dash-sub">Web + Excel</span>
+                <strong class="dash-numero" th:text="'S/ ' + ${#numbers.formatDecimal(dash.total(), 1, 'COMMA', 2, 'POINT')}">S/ 0.00</strong>
+            </div>
+            <div class="dash-tarjeta dash-kpi">
+                <span class="dash-titulo">Ventas registradas</span>
+                <span class="dash-sub" th:text="${dash.unidades()} + ' unidades vendidas'">0 unidades</span>
+                <strong class="dash-numero" th:text="${dash.operaciones()}">0</strong>
+            </div>
+            <div class="dash-tarjeta dash-kpi">
+                <span class="dash-titulo">Ticket promedio</span>
+                <span class="dash-sub">Por venta o pedido</span>
+                <strong class="dash-numero" th:text="'S/ ' + ${#numbers.formatDecimal(dash.ticketPromedio(), 1, 'COMMA', 2, 'POINT')}">S/ 0.00</strong>
+            </div>
+
+            <div class="dash-tarjeta dash-anillo-caja">
+                <span class="dash-titulo">Origen de las ventas</span>
+                <div class="dash-anillo" th:style="'--pct:' + ${dash.porcentajeWeb()}">
+                    <div class="dash-anillo-centro">
+                        <strong th:text="${dash.porcentajeWeb()} + '%'">0%</strong>
+                        <span>desde la web</span>
+                    </div>
+                </div>
+                <div class="dash-leyenda">
+                    <span><i class="punto punto-web"></i> Web: <b th:text="'S/ ' + ${#numbers.formatDecimal(dash.totalWeb(), 1, 'COMMA', 2, 'POINT')}">0</b></span>
+                    <span><i class="punto punto-excel"></i> Excel: <b th:text="'S/ ' + ${#numbers.formatDecimal(dash.totalExcel(), 1, 'COMMA', 2, 'POINT')}">0</b></span>
+                </div>
+            </div>
+
+            <div class="dash-tarjeta dash-ancha">
+                <span class="dash-titulo">Productos que más ingresos generan</span>
+                <span class="dash-sub">Top 4 por monto vendido</span>
+                <p class="dash-vacio" th:if="${#lists.isEmpty(dash.topProductos())}">Aún no hay ventas.</p>
+                <div class="dash-barra-fila" th:each="b : ${dash.topProductos()}">
+                    <div class="dash-barra-texto">
+                        <span th:text="${b.etiqueta()}">Pan francés</span>
+                        <b th:text="'S/ ' + ${#numbers.formatDecimal(b.valor(), 1, 'COMMA', 2, 'POINT')}">S/ 0</b>
+                    </div>
+                    <div class="dash-barra"><span th:style="'width:' + ${b.porcentaje()} + '%'"></span></div>
+                </div>
+            </div>
+
+            <div class="dash-tarjeta">
+                <span class="dash-titulo">Ventas por mes</span>
+                <span class="dash-sub">Últimos 6 meses</span>
+                <div class="dash-columnas">
+                    <div class="dash-col" th:each="m : ${dash.porMes()}">
+                        <div class="dash-col-barra"><span th:style="'height:' + ${m.porcentaje()} + '%'"
+                                                         th:title="'S/ ' + ${#numbers.formatDecimal(m.valor(), 1, 'COMMA', 2, 'POINT')}"></span></div>
+                        <small th:text="${m.etiqueta()}">ene</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-tarjeta dash-area-caja">
+                <span class="dash-titulo">Últimos 14 días</span>
+                <span class="dash-sub">Ingresos recientes</span>
+                <svg class="dash-area" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon th:attr="points=${dash.puntosArea()}"></polygon>
+                </svg>
+                <strong class="dash-numero dash-numero-area"
+                        th:text="'S/ ' + ${#numbers.formatDecimal(dash.ultimos14Dias(), 1, 'COMMA', 2, 'POINT')}">S/ 0.00</strong>
+            </div>
+
+            <div class="dash-tarjeta">
+                <span class="dash-titulo">Más vendidos</span>
+                <span class="dash-sub">Unidades por producto</span>
+                <p class="dash-vacio" th:if="${#lists.isEmpty(dash.ranking())}">Aún no hay ventas.</p>
+                <ul class="dash-lista">
+                    <li th:each="r, it : ${dash.ranking()}" th:classappend="${it.odd} ? 'resaltado'">
+                        <span th:text="${r.etiqueta()}">Pan francés</span>
+                        <i></i>
+                        <b th:text="${r.valor().intValue()}">100</b>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
         <div class="caja-blanca mb-4">
             <h2 class="h5">Cargar ventas desde Excel</h2>
@@ -37,21 +118,6 @@
                        accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
                 <button type="submit" class="btn btn-guinda"><i class="bi bi-upload"></i> Cargar ventas</button>
             </form>
-        </div>
-
-        <div class="row g-3 mb-4">
-            <div class="col-sm-6">
-                <div class="caja-blanca">
-                    <small class="text-muted">Ventas registradas</small>
-                    <div class="h4 mb-0" th:text="${cantidadVentas}">0</div>
-                </div>
-            </div>
-            <div class="col-sm-6">
-                <div class="caja-blanca">
-                    <small class="text-muted">Total vendido</small>
-                    <div class="h4 mb-0" th:text="'S/ ' + ${#numbers.formatDecimal(totalVentas, 1, 2)}">S/ 0.00</div>
-                </div>
-            </div>
         </div>
 
         <div th:if="${#lists.isEmpty(ventas)}" class="vacio">

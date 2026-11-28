@@ -277,7 +277,11 @@ class NovedadesTest {
 
         mvc.perform(get("/admin/ventas"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Pan francés")));
+                .andExpect(content().string(containsString("Pan francés")))
+                // dashboard del administrador (ventas de Excel + pedidos de la web)
+                .andExpect(content().string(containsString("Total vendido")))
+                .andExpect(content().string(containsString("Origen de las ventas")))
+                .andExpect(content().string(containsString("Ventas por mes")));
         mvc.perform(get("/admin/ventas/plantilla.xlsx")).andExpect(status().isOk());
     }
 

@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.utp.panaderia.service.DashboardVentasService;
 import com.utp.panaderia.service.ExcelVentasException;
 import com.utp.panaderia.service.VentaService;
 
@@ -25,8 +26,12 @@ public class VentaAdminController {
     @Autowired
     private VentaService ventaService;
 
+    @Autowired
+    private DashboardVentasService dashboardService;
+
     @GetMapping
     public String listar(Model model) {
+        model.addAttribute("dash", dashboardService.armar());
         model.addAttribute("ventas", ventaService.ultimas());
         model.addAttribute("cantidadVentas", ventaService.contar());
         model.addAttribute("totalVentas", ventaService.totalGeneral());
