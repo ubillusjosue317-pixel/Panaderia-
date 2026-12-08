@@ -1,5 +1,4 @@
-
-# Compilacion con Java 21 y Maven
+# Etapa de compilación
 FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
@@ -9,7 +8,7 @@ COPY src ./src
 
 RUN mvn -B -DskipTests package
 
-# Ejecucion de Spring Boot
+# Etapa de ejecución
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
@@ -22,4 +21,4 @@ USER appuser
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
